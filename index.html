@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISARA INTER BROKER — โบรคเกอร์ประกันรถยนต์</title>
+<meta name="description" content="ISARA INTER BROKER โบรคเกอร์ประกันรถยนต์มืออาชีพ บริการประกันชั้น 1, 2+, 3+ จากบริษัทประกันชั้นนำ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy:     #0a1628;
+  --navy2:    #0d1f3c;
+  --blue:     #1e90ff;
+  --blue2:    #0070e0;
+  --blue-lt:  #e6f4ff;
+  --white:    #ffffff;
+  --gray-bg:  #f5f7fa;
+  --text:     #1a2a40;
+  --text2:    #4a5568;
+  --border:   #e2e8f0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Sarabun', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ===== NAVBAR ===== */
+nav {
+  background: var(--navy);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--blue);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700; color: #fff; font-size: 11px; letter-spacing: 1px;
+  text-align: center; line-height: 1.2;
+}
+.nav-brand { font-family: 'Prompt', sans-serif; color: #fff; }
+.nav-brand span { display: block; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+.nav-brand small { font-size: 10px; color: var(--blue); font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.8); font-size: 14px;
+  padding: 4px 0; border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover { color: #fff; border-bottom-color: var(--blue); }
+.nav-cta {
+  background: var(--blue); color: #fff;
+  padding: 9px 22px; border-radius: 6px;
+  font-size: 14px; font-weight: 600;
+  border: none; cursor: pointer;
+  font-family: 'Sarabun', sans-serif;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--blue2); }
+
+/* Mobile hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+/* ===== HERO CAROUSEL ===== */
+.hero-carousel {
+  position: relative;
+  overflow: hidden;
+  min-height: 540px;
+}
+
+/* each slide */
+.hero-slide {
+  display: none;
+  padding: 90px 5% 80px;
+  align-items: center; gap: 60px;
+  min-height: 540px;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.5s ease;
+}
+.hero-slide.active { display: flex; }
+
+/* decorative circles */
+.hero-slide::before {
+  content: '';
+  position: absolute; right: -80px; top: -80px;
+  width: 500px; height: 500px; border-radius: 50%;
+  border: 80px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.hero-slide::after {
+  content: '';
+  position: absolute; right: 80px; bottom: -100px;
+  width: 300px; height: 300px; border-radius: 50%;
+  border: 50px solid rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+/* slide backgrounds */
+.slide-car     { background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 55%, #0d2b5e 100%); }
+.slide-health  { background: linear-gradient(135deg, #0a2218 0%, #0d3b28 55%, #0a4f35 100%); }
+.slide-fire    { background: linear-gradient(135deg, #2a0a08 0%, #3d1510 55%, #5e1f0d 100%); }
+
+.hero-content { flex: 1; z-index: 1; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 6px 16px; border-radius: 20px;
+  font-size: 13px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Prompt', sans-serif;
+  font-size: 42px; font-weight: 700;
+  color: #fff; line-height: 1.3; margin-bottom: 18px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { color: rgba(255,255,255,0.75); font-size: 17px; max-width: 480px; margin-bottom: 36px; line-height: 1.8; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  color: #fff;
+  padding: 13px 30px; border-radius: 8px;
+  font-size: 15px; font-weight: 600;
+  border: none; cursor: pointer;
+  font-family: 'Sarabun', sans-serif;
+  transition: opacity 0.2s, transform 0.2s;
+  background: var(--accent);
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+.btn-outline {
+  background: transparent; color: #fff;
+  padding: 13px 30px; border-radius: 8px;
+  font-size: 15px; font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.3); cursor: pointer;
+  font-family: 'Sarabun', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+.hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+.stat-num {
+  font-family: 'Prompt', sans-serif;
+  font-size: 28px; font-weight: 700; color: #fff;
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+/* accent colors per slide */
+.slide-car    { --accent: #1e90ff; }
+.slide-health { --accent: #22c87a; }
+.slide-fire   { --accent: #ff6b35; }
+
+/* card on right */
+.hero-visual { flex: 0 0 320px; z-index: 1; }
+.shield-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px; padding: 28px 22px;
+  backdrop-filter: blur(10px);
+}
+.shield-icon {
+  width: 72px; height: 72px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin: 0 auto 16px;
+  background: var(--accent);
+}
+.shield-card h3 {
+  font-family: 'Prompt', sans-serif;
+  color: #fff; text-align: center; margin-bottom: 16px; font-size: 15px;
+}
+.ins-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ins-list li { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.85); font-size: 14px; }
+.ins-check {
+  width: 20px; height: 20px;
+  background: rgba(255,255,255,0.1); border: 1px solid var(--accent);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--accent); flex-shrink: 0;
+}
+.coming-soon {
+  background: rgba(255,255,255,0.06);
+  border: 1px dashed rgba(255,255,255,0.3);
+  border-radius: 10px; padding: 12px 16px;
+  text-align: center; margin-top: 16px;
+}
+.coming-soon p { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; }
+
+/* carousel controls */
+.carousel-controls {
+  position: absolute;
+  bottom: 28px; left: 5%;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 10;
+}
+.carousel-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: none; cursor: pointer; padding: 0;
+  transition: all 0.3s;
+}
+.carousel-dot.active { width: 24px; border-radius: 4px; background: #fff; }
+.carousel-arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+  margin-left: 8px;
+}
+.carousel-arrow:hover { background: rgba(255,255,255,0.22); }
+
+/* ===== SECTION BASE ===== */
+.section { padding: 80px 5%; }
+.section-gray { background: var(--gray-bg); }
+.section-header { text-align: center; margin-bottom: 52px; }
+.section-tag {
+  display: inline-block;
+  background: var(--blue-lt); color: var(--blue2);
+  padding: 5px 16px; border-radius: 20px;
+  font-size: 13px; font-weight: 600; margin-bottom: 12px;
+}
+.section-header h2 {
+  font-family: 'Prompt', sans-serif;
+  font-size: 32px; font-weight: 700;
+  color: var(--navy); margin-bottom: 12px;
+}
+.section-header p { color: var(--text2); max-width: 520px; margin: 0 auto; }
+
+/* ===== SERVICES ===== */
+.service-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px 26px;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(10,22,40,0.1);
+  border-color: var(--blue);
+}
+.service-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: var(--blue);
+}
+.tier-badge {
+  display: inline-block;
+  background: var(--blue-lt); color: var(--blue2);
+  padding: 4px 14px; border-radius: 6px;
+  font-size: 12px; font-weight: 700;
+  margin-bottom: 16px; letter-spacing: 1px;
+}
+.service-icon {
+  width: 54px; height: 54px;
+  background: var(--blue-lt); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 18px;
+}
+.service-card h3 {
+  font-family: 'Prompt', sans-serif;
+  font-size: 19px; font-weight: 700;
+  color: var(--navy); margin-bottom: 10px;
+}
+.service-card p { color: var(--text2); font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.feature-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+.dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; flex-shrink: 0; }
+
+/* ===== WHY ===== */
+.why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.why-card {
+  background: var(--white); border-radius: 12px;
+  padding: 28px 22px; text-align: center;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(10,22,40,0.08); }
+.why-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+.why-card h4 { font-family: 'Prompt', sans-serif; font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+.why-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ===== TEAM ===== */
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.team-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(10,22,40,0.08); }
+.team-avatar {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, var(--navy), var(--navy2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Prompt', sans-serif;
+  font-size: 52px; font-weight: 700; color: rgba(255,255,255,0.2);
+  /* ---- แทนที่ด้วยรูปจริง ---- */
+  /* background-image: url('images/team1.jpg'); background-size: cover; background-position: center; */
+}
+.team-info { padding: 22px; }
+.team-info h4 { font-family: 'Prompt', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--blue); font-weight: 600; margin-bottom: 8px; }
+.team-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ===== CONTACT ===== */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact-info h3 { font-family: 'Prompt', sans-serif; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+.contact-info > p { color: var(--text2); margin-bottom: 28px; line-height: 1.8; }
+.contact-items { display: flex; flex-direction: column; gap: 16px; }
+.contact-item { display: flex; gap: 14px; align-items: flex-start; }
+.c-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--blue-lt); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.c-text strong { display: block; font-size: 14px; color: var(--navy); font-weight: 600; }
+.c-text span { font-size: 14px; color: var(--text2); }
+
+.contact-form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; border: 1px solid #d1d9e0; border-radius: 8px;
+  padding: 10px 14px; font-size: 14px;
+  font-family: 'Sarabun', sans-serif; color: var(--text);
+  background: #fafbfd; outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--blue); }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit {
+  width: 100%; background: var(--blue); color: #fff;
+  padding: 13px; border-radius: 8px;
+  font-size: 15px; font-weight: 700; border: none; cursor: pointer;
+  font-family: 'Sarabun', sans-serif;
+  transition: background 0.2s;
+}
+.form-submit:hover { background: var(--blue2); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.7);
+  padding: 52px 5% 28px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+  margin-bottom: 36px; padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand-name {
+  font-family: 'Prompt', sans-serif;
+  font-size: 17px; font-weight: 700; color: #fff;
+  display: block; margin-bottom: 10px;
+}
+.footer-brand p { font-size: 14px; line-height: 1.8; }
+.footer-col h5 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 14px; letter-spacing: 1px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 8px; }
+.footer-bottom .blue { color: var(--blue); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .hero { flex-direction: column; padding: 60px 5%; }
+  .hero-visual { flex: none; width: 100%; max-width: 420px; }
+  .service-cards { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: repeat(2,1fr); }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 4%; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero h1 { font-size: 30px; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .section-header h2 { font-size: 24px; }
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  display: none; position: fixed;
+  top: 70px; left: 0; right: 0; bottom: 0;
+  background: var(--navy);
+  z-index: 99; flex-direction: column;
+  padding: 32px 6%; gap: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: rgba(255,255,255,0.85); font-size: 18px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-menu .mob-cta {
+  background: var(--blue); color: #fff;
+  padding: 14px 24px; border-radius: 8px;
+  font-size: 16px; font-weight: 700; text-align: center; margin-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">ISARA</div>
+    <div class="nav-brand">
+      <span>ISARA INTER BROKER</span>
+      <small>Insurance Broker</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">ประกันของเรา</a></li>
+    <li><a href="#why">ทำไมต้องเรา</a></li>
+    <li><a href="#team">ทีมงาน</a></li>
+    <li><a href="blog.html">บทความ</a></li>
+    <li><a href="#contact">ติดต่อเรา</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">รับคำปรึกษาฟรี</button>
+  <button class="hamburger" id="hamburger" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">ประกันของเรา</a>
+  <a href="#why" onclick="closeMobile()">ทำไมต้องเรา</a>
+  <a href="#team" onclick="closeMobile()">ทีมงาน</a>
+  <a href="blog.html" onclick="closeMobile()">บทความ</a>
+  <a href="#contact" onclick="closeMobile()">ติดต่อเรา</a>
+  <a href="#contact" class="mob-cta" onclick="closeMobile()">รับคำปรึกษาฟรี</a>
+</div>
+
+<!-- ===== HERO CAROUSEL ===== -->
+<div class="hero-carousel" id="heroCarousel">
+
+  <!-- SLIDE 1: ประกันรถ -->
+  <section class="hero hero-slide slide-car active">
+    <div class="hero-content">
+      <div class="hero-badge">🚗 โบรคเกอร์ประกันรถยนต์มืออาชีพ</div>
+      <h1>คุ้มครองรถคุณ<br>ด้วย <span>ประกันที่ดีที่สุด</span></h1>
+      <p>ISARA INTER BROKER พร้อมให้คำปรึกษาและเปรียบเทียบประกันรถยนต์จากบริษัทชั้นนำ เพื่อให้คุณได้ความคุ้มครองที่ดีที่สุดในราคาที่คุ้มค่า</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">ปรึกษาผู้เชี่ยวชาญ</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">ดูประกันทั้งหมด</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500<span>+</span></div><div class="stat-label">ลูกค้าพึงพอใจ</div></div>
+        <div class="stat"><div class="stat-num">10<span>+</span></div><div class="stat-label">บริษัทประกันชั้นนำ</div></div>
+        <div class="stat"><div class="stat-num">24<span>/7</span></div><div class="stat-label">บริการหลังการขาย</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-card">
+        <div class="shield-icon">🚗</div>
+        <h3>ประกันรถยนต์</h3>
+        <ul class="ins-list">
+          <li><div class="ins-check">✓</div> ประกันชั้น 1 — คุ้มครองครบทุกด้าน</li>
+          <li><div class="ins-check">✓</div> ประกันชั้น 2+ — คุ้มครองอุบัติเหตุ</li>
+          <li><div class="ins-check">✓</div> ประกันชั้น 3+ — คุ้มครองพื้นฐาน</li>
+          <li><div class="ins-check">✓</div> พ.ร.บ. — ตามกฎหมาย</li>
+        </ul>
+        <div class="coming-soon"><p>🔜 ระบบเช็คเบี้ยออนไลน์ — เร็วๆ นี้</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: ประกันสุขภาพ -->
+  <section class="hero hero-slide slide-health">
+    <div class="hero-content">
+      <div class="hero-badge">❤️ ประกันสุขภาพครอบคลุมทุกความเสี่ยง</div>
+      <h1>ดูแลสุขภาพคุณ<br>ด้วย <span>ประกันสุขภาพ</span></h1>
+      <p>คุ้มครองค่ารักษาพยาบาล ค่าห้อง ค่าผ่าตัด และค่าใช้จ่ายในโรงพยาบาล ให้คุณมั่นใจทุกสถานการณ์ด้านสุขภาพ</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">ปรึกษาผู้เชี่ยวชาญ</button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">รับใบเสนอราคา</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500<span>+</span></div><div class="stat-label">ลูกค้าพึงพอใจ</div></div>
+        <div class="stat"><div class="stat-num">10<span>+</span></div><div class="stat-label">บริษัทประกันชั้นนำ</div></div>
+        <div class="stat"><div class="stat-num">24<span>/7</span></div><div class="stat-label">บริการหลังการขาย</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-card">
+        <div class="shield-icon">🏥</div>
+        <h3>ประกันสุขภาพ</h3>
+        <ul class="ins-list">
+          <li><div class="ins-check">✓</div> ค่ารักษาพยาบาลผู้ป่วยใน (IPD)</li>
+          <li><div class="ins-check">✓</div> ค่ารักษาพยาบาลผู้ป่วยนอก (OPD)</li>
+          <li><div class="ins-check">✓</div> ค่าผ่าตัดและหัตถการ</li>
+          <li><div class="ins-check">✓</div> ค่าห้องและค่าอาหาร</li>
+          <li><div class="ins-check">✓</div> เลือกโรงพยาบาลได้ทั่วประเทศ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ประกันอัคคีภัย -->
+  <section class="hero hero-slide slide-fire">
+    <div class="hero-content">
+      <div class="hero-badge">🏠 ประกันอัคคีภัยและทรัพย์สิน</div>
+      <h1>ปกป้องบ้านคุณ<br>ด้วย <span>ประกันอัคคีภัย</span></h1>
+      <p>คุ้มครองความเสียหายจากไฟไหม้ ฟ้าผ่า ระเบิด และภัยธรรมชาติต่างๆ ให้บ้านและทรัพย์สินของคุณปลอดภัยตลอดเวลา</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">ปรึกษาผู้เชี่ยวชาญ</button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">รับใบเสนอราคา</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500<span>+</span></div><div class="stat-label">ลูกค้าพึงพอใจ</div></div>
+        <div class="stat"><div class="stat-num">10<span>+</span></div><div class="stat-label">บริษัทประกันชั้นนำ</div></div>
+        <div class="stat"><div class="stat-num">24<span>/7</span></div><div class="stat-label">บริการหลังการขาย</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="shield-card">
+        <div class="shield-icon">🔥</div>
+        <h3>ประกันอัคคีภัย</h3>
+        <ul class="ins-list">
+          <li><div class="ins-check">✓</div> ไฟไหม้และฟ้าผ่า</li>
+          <li><div class="ins-check">✓</div> การระเบิดของแก๊ส</li>
+          <li><div class="ins-check">✓</div> น้ำท่วมและพายุ</li>
+          <li><div class="ins-check">✓</div> แผ่นดินไหว</li>
+          <li><div class="ins-check">✓</div> คุ้มครองทรัพย์สินภายใน</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel Controls -->
+  <div class="carousel-controls">
+    <button class="carousel-dot active" onclick="goSlide(0)"></button>
+    <button class="carousel-dot" onclick="goSlide(1)"></button>
+    <button class="carousel-dot" onclick="goSlide(2)"></button>
+    <button class="carousel-arrow" onclick="prevSlide()">&#8592;</button>
+    <button class="carousel-arrow" onclick="nextSlide()">&#8594;</button>
+  </div>
+
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-gray" id="services">
+  <div class="section-header">
+    <div class="section-tag">ประกันของเรา</div>
+    <h2>เลือกความคุ้มครองที่เหมาะกับคุณ</h2>
+    <p>เราให้บริการประกันรถยนต์ครบทุกประเภท จากบริษัทประกันชั้นนำที่ได้รับความไว้วางใจ</p>
+  </div>
+  <div class="service-cards">
+
+    <!-- ชั้น 1 -->
+    <div class="service-card">
+      <div class="tier-badge">ชั้น 1</div>
+      <div class="service-icon">🥇</div>
+      <h3>ประกันชั้น 1</h3>
+      <p>คุ้มครองสูงสุด เหมาะสำหรับรถใหม่หรือผู้ที่ต้องการความคุ้มครองครบถ้วนทุกกรณี</p>
+      <ul class="feature-list">
+        <li><div class="dot"></div> คุ้มครองความเสียหายของรถตัวเอง</li>
+        <li><div class="dot"></div> ความเสียหายต่อทรัพย์สินบุคคลอื่น</li>
+        <li><div class="dot"></div> คุ้มครองอุบัติเหตุส่วนบุคคล</li>
+        <li><div class="dot"></div> รถยนต์สูญหาย / ไฟไหม้</li>
+        <li><div class="dot"></div> บริการรถยกฉุกเฉิน 24 ชม.</li>
+      </ul>
+    </div>
+
+    <!-- ชั้น 2+ -->
+    <div class="service-card">
+      <div class="tier-badge">ชั้น 2+</div>
+      <div class="service-icon">🥈</div>
+      <h3>ประกันชั้น 2+</h3>
+      <p>คุ้มครองอุบัติเหตุและภัยธรรมชาติ เหมาะสำหรับผู้ที่ต้องการความคุ้มครองในระดับดี</p>
+      <ul class="feature-list">
+        <li><div class="dot"></div> คุ้มครองรถชนกับยานพาหนะ</li>
+        <li><div class="dot"></div> ความเสียหายต่อทรัพย์สินบุคคลอื่น</li>
+        <li><div class="dot"></div> คุ้มครองอุบัติเหตุส่วนบุคคล</li>
+        <li><div class="dot"></div> รถยนต์สูญหาย / ไฟไหม้</li>
+        <li><div class="dot"></div> ราคาย่อมเยา คุ้มค่า</li>
+      </ul>
+    </div>
+
+    <!-- ชั้น 3+ -->
+    <div class="service-card">
+      <div class="tier-badge">ชั้น 3+</div>
+      <div class="service-icon">🥉</div>
+      <h3>ประกันชั้น 3+</h3>
+      <p>ประกันพื้นฐานราคาประหยัด เหมาะสำหรับรถเก่าหรือผู้ที่ต้องการประหยัดค่าใช้จ่าย</p>
+      <ul class="feature-list">
+        <li><div class="dot"></div> คุ้มครองรถชนกับยานพาหนะ</li>
+        <li><div class="dot"></div> ความเสียหายต่อทรัพย์สินบุคคลอื่น</li>
+        <li><div class="dot"></div> คุ้มครองอุบัติเหตุส่วนบุคคล</li>
+        <li><div class="dot"></div> เบี้ยประกันถูกที่สุด</li>
+        <li><div class="dot"></div> เหมาะรถอายุ 10 ปีขึ้นไป</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== WHY ===== -->
+<section class="section" id="why">
+  <div class="section-header">
+    <div class="section-tag">ทำไมต้องเลือกเรา</div>
+    <h2>ISARA INTER BROKER แตกต่างอย่างไร</h2>
+    <p>เราไม่ได้แค่ขายประกัน แต่เราดูแลคุณตลอดการเดินทาง</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🏆</span>
+      <h4>โบรคเกอร์ที่ได้รับใบอนุญาต</h4>
+      <p>ได้รับใบอนุญาตจาก คปภ. อย่างถูกต้องตามกฎหมาย มั่นใจได้ 100%</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔍</span>
+      <h4>เปรียบเทียบราคาให้คุณ</h4>
+      <p>เปรียบเทียบจากบริษัทประกันชั้นนำกว่า 10 แห่ง ได้ราคาดีที่สุดแน่นอน</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📞</span>
+      <h4>บริการหลังการขาย 24/7</h4>
+      <p>ทีมงานพร้อมให้ความช่วยเหลือตลอด 24 ชั่วโมง ไม่ทิ้งคุณแน่นอน</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">💰</span>
+      <h4>ผ่อนชำระได้ ไม่มีดอกเบี้ย</h4>
+      <p>รองรับการผ่อนชำระด้วยบัตรเครดิตและธนาคารต่างๆ สะดวกสบาย</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="section section-gray" id="team">
+  <div class="section-header">
+    <div class="section-tag">ทีมงานของเรา</div>
+    <h2>ผู้เชี่ยวชาญด้านประกันรถยนต์</h2>
+    <p>ทีมงานมืออาชีพที่พร้อมให้คำแนะนำและดูแลคุณอย่างใกล้ชิด</p>
+  </div>
+  <div class="team-grid">
+
+    <!-- ---- แก้ไขชื่อ ตำแหน่ง และรูปภาพตรงนี้ ---- -->
+
+    <div class="team-card">
+      <!-- ใส่รูปจริง: ลบ div.team-avatar แล้วใส่ <img src="images/team1.jpg" alt="ชื่อ" style="width:100%;height:200px;object-fit:cover;"> -->
+      <div class="team-avatar">👤</div>
+      <div class="team-info">
+        <h4>คุณ [ชื่อ-นามสกุล]</h4>
+        <p class="team-role">ผู้บริหาร / CEO</p>
+        <p class="team-desc">ประสบการณ์ด้านประกันภัยกว่า 10 ปี</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">👤</div>
+      <div class="team-info">
+        <h4>คุณ [ชื่อ-นามสกุล]</h4>
+        <p class="team-role">ที่ปรึกษาประกัน</p>
+        <p class="team-desc">เชี่ยวชาญประกันรถยนต์ทุกประเภท</p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">👤</div>
+      <div class="team-info">
+        <h4>คุณ [ชื่อ-นามสกุล]</h4>
+        <p class="team-role">ฝ่ายบริการลูกค้า</p>
+        <p class="team-desc">ดูแลลูกค้าและประสานงานเคลม</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-tag">ติดต่อเรา</div>
+    <h2>ปรึกษาผู้เชี่ยวชาญฟรี</h2>
+    <p>กรอกข้อมูลด้านล่าง ทีมงานจะติดต่อกลับภายใน 30 นาที</p>
+  </div>
+  <div class="contact-wrap">
+
+    <div class="contact-info">
+      <h3>ช่องทางการติดต่อ</h3>
+      <p>เราพร้อมให้คำปรึกษาและเปรียบเทียบประกันรถยนต์ให้คุณได้ทุกวัน ไม่มีค่าใช้จ่าย</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div class="c-text">
+            <strong>โทรศัพท์</strong>
+            <!-- แก้เบอร์โทรตรงนี้ -->
+            <span>0XX-XXX-XXXX</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">💬</div>
+          <div class="c-text">
+            <strong>LINE Official</strong>
+            <!-- แก้ LINE ID ตรงนี้ -->
+            <span>@isara-broker</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📘</div>
+          <div class="c-text">
+            <strong>Facebook</strong>
+            <!-- แก้ Facebook ตรงนี้ -->
+            <span>ISARA INTER BROKER</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📧</div>
+          <div class="c-text">
+            <strong>อีเมล</strong>
+            <!-- แก้อีเมลตรงนี้ -->
+            <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93fafdf5fcd3fae0f2e1f2f1e1fcf8f6e1bdf0fcfe">[email&#160;protected]</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">🕐</div>
+          <div class="c-text">
+            <strong>เวลาทำการ</strong>
+            <span>จันทร์–อาทิตย์ 8:00–20:00 น.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">ชื่อ *</label>
+          <input type="text" id="fname" name="name" placeholder="ชื่อของคุณ" required>
+        </div>
+        <div class="form-group">
+          <label for="fphone">เบอร์โทร *</label>
+          <input type="tel" id="fphone" name="phone" placeholder="08X-XXX-XXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="fcar">ยี่ห้อรถ / รุ่นรถ</label>
+        <input type="text" id="fcar" name="car" placeholder="เช่น Toyota Yaris 2020">
+      </div>
+      <div class="form-group">
+        <label for="ftype">ประเภทประกันที่สนใจ</label>
+        <select id="ftype" name="type">
+          <option value="">-- เลือกประเภทประกัน --</option>
+          <option value="1">ประกันชั้น 1</option>
+          <option value="2plus">ประกันชั้น 2+</option>
+          <option value="3plus">ประกันชั้น 3+</option>
+          <option value="advice">ยังไม่แน่ใจ ขอคำแนะนำ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fmsg">ข้อความเพิ่มเติม</label>
+        <textarea id="fmsg" name="message" placeholder="บอกรายละเอียดเพิ่มเติมที่นี่..."></textarea>
+      </div>
+      <button class="form-submit" type="button" onclick="handleSubmit()">
+        ส่งข้อมูล — ขอรับคำปรึกษาฟรี →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-name">🛡️ ISARA INTER BROKER</span>
+      <p>โบรคเกอร์ประกันรถยนต์มืออาชีพ พร้อมให้บริการและคำแนะนำที่ดีที่สุดเพื่อคุณทุกคน</p>
+    </div>
+    <div class="footer-col">
+      <h5>บริการ</h5>
+      <ul>
+        <li><a href="#services">ประกันชั้น 1</a></li>
+        <li><a href="#services">ประกันชั้น 2+</a></li>
+        <li><a href="#services">ประกันชั้น 3+</a></li>
+        <li><a href="#services">พ.ร.บ. รถยนต์</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>ข้อมูล</h5>
+      <ul>
+        <li><a href="#why">เกี่ยวกับเรา</a></li>
+        <li><a href="#team">ทีมงาน</a></li>
+        <li><a href="#contact">ติดต่อเรา</a></li>
+        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ISARA INTER BROKER. สงวนลิขสิทธิ์</span>
+    <span>ได้รับใบอนุญาตจาก <span class="blue">คปภ.</span></span>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ===== CAROUSEL =====
+var currentSlide = 0;
+var slides, dots, autoTimer;
+
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  resetTimer();
+}
+window.goSlide  = goSlide;
+window.nextSlide = function() { goSlide(currentSlide + 1); };
+window.prevSlide = function() { goSlide(currentSlide - 1); };
+
+function resetTimer() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(window.nextSlide, 5000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  slides = document.querySelectorAll('.hero-slide');
+  dots   = document.querySelectorAll('.carousel-dot');
+  resetTimer();
+  var carousel = document.getElementById('heroCarousel');
+  carousel.addEventListener('mouseenter', function(){ clearInterval(autoTimer); });
+  carousel.addEventListener('mouseleave', resetTimer);
+});
+
+// Mobile menu
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', function() {
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+}
+
+// Form submit (placeholder — เชื่อมต่อ backend หรือ Google Forms ทีหลัง)
+function handleSubmit() {
+  var name  = document.getElementById('fname').value.trim();
+  var phone = document.getElementById('fphone').value.trim();
+  if (!name || !phone) {
+    alert('กรุณากรอกชื่อและเบอร์โทรศัพท์');
+    return;
+  }
+  // TODO: เชื่อมต่อ API / Google Forms / Email service ตรงนี้
+  alert('ขอบคุณครับ! ทีมงานจะติดต่อกลับภายใน 30 นาที 🛡️');
+}
+
+// Smooth scroll fallback for older browsers
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener(

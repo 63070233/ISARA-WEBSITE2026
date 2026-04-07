@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทความ — ISARA INTER BROKER</title>
+<meta name="description" content="บทความความรู้เรื่องประกัน ข่าวสารบริษัท โปรโมชั่น จาก ISARA INTER BROKER">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy:    #0a1628;
+  --navy2:   #0d1f3c;
+  --blue:    #1e90ff;
+  --blue2:   #0070e0;
+  --blue-lt: #e6f4ff;
+  --white:   #ffffff;
+  --gray-bg: #f5f7fa;
+  --text:    #1a2a40;
+  --text2:   #4a5568;
+  --border:  #e2e8f0;
+
+  /* ===================================================
+     🔧 NOTION API CONFIG — แก้ตรงนี้
+     1. NOTION_TOKEN  = Integration Token จาก https://www.notion.so/my-integrations
+     2. DATABASE_ID   = ID ของ Database ใน Notion (ดูจาก URL)
+     =================================================== */
+  --notion-token: 'YOUR_NOTION_INTEGRATION_TOKEN';
+  --database-id:  'YOUR_NOTION_DATABASE_ID';
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Sarabun', sans-serif; color: var(--text); background: var(--white); font-size: 16px; line-height: 1.7; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ===== NAV ===== */
+nav {
+  background: var(--navy); padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px; position: sticky; top: 0; z-index: 100;
+  border-bottom: 2px solid var(--blue);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo-icon {
+  width: 44px; height: 44px; background: var(--blue); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Prompt', sans-serif; font-weight: 700; color: #fff; font-size: 11px;
+}
+.nav-brand span { display: block; font-size: 15px; font-weight: 700; color: #fff; font-family: 'Prompt', sans-serif; letter-spacing: 1px; }
+.nav-brand small { font-size: 10px; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.8); font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: #fff; border-bottom-color: var(--blue); }
+.nav-cta { background: var(--blue); color: #fff; padding: 9px 22px; border-radius: 6px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; font-family: 'Sarabun', sans-serif; transition: background 0.2s; }
+.nav-cta:hover { background: var(--blue2); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+.mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0; background: var(--navy); z-index: 99; flex-direction: column; padding: 32px 6%; gap: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: rgba(255,255,255,0.85); font-size: 18px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-menu .mob-cta { background: var(--blue); color: #fff; padding: 14px 24px; border-radius: 8px; font-size: 16px; font-weight: 700; text-align: center; margin-top: 8px; }
+
+/* ===== PAGE HERO ===== */
+.page-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0d2b5e 100%);
+  padding: 60px 5% 52px; text-align: center;
+}
+.page-hero h1 { font-family: 'Prompt', sans-serif; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.page-hero p { color: rgba(255,255,255,0.7); font-size: 16px; max-width: 500px; margin: 0 auto; }
+
+/* ===== FILTER TABS ===== */
+.filter-wrap { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; gap: 4px; overflow-x: auto; }
+.filter-btn {
+  padding: 14px 20px; border: none; background: none; cursor: pointer;
+  font-family: 'Sarabun', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--text2); border-bottom: 3px solid transparent;
+  white-space: nowrap; transition: color 0.2s, border-color 0.2s;
+}
+.filter-btn:hover { color: var(--blue); }
+.filter-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+/* ===== BLOG GRID ===== */
+.blog-section { padding: 52px 5%; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+/* ===== CARD ===== */
+.blog-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  display: flex; flex-direction: column;
+}
+.blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(10,22,40,0.1); border-color: var(--blue); }
+.card-img {
+  width: 100%; height: 200px; object-fit: cover; display: block;
+  background: linear-gradient(135deg, var(--navy), #1a3a6e);
+}
+.card-img-placeholder {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+}
+.card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+.card-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-tag {
+  padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  background: var(--blue-lt); color: var(--blue2);
+}
+.card-tag.tag-news    { background: #edf9f0; color: #1a7a40; }
+.card-tag.tag-promo   { background: #fff4e6; color: #b05a00; }
+.card-tag.tag-tip     { background: var(--blue-lt); color: var(--blue2); }
+.card-date { font-size: 12px; color: var(--text2); }
+.card-title { font-family: 'Prompt', sans-serif; font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+.card-summary { font-size: 14px; color: var(--text2); line-height: 1.7; flex: 1; }
+.card-read-more { margin-top: 16px; color: var(--blue); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+/* ===== LOADING / EMPTY / ERROR ===== */
+.state-box { text-align: center; padding: 80px 20px; }
+.state-icon { font-size: 52px; margin-bottom: 16px; }
+.state-box h3 { font-family: 'Prompt', sans-serif; font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+.state-box p { color: var(--text2); font-size: 14px; max-width: 420px; margin: 0 auto; line-height: 1.7; }
+.skeleton { animation: shimmer 1.4s infinite linear; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 400% 100%; border-radius: 8px; }
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.skeleton-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.sk-img  { height: 200px; }
+.sk-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.sk-tag  { height: 22px; width: 80px; }
+.sk-title { height: 20px; width: 85%; }
+.sk-title2 { height: 20px; width: 60%; }
+.sk-text { height: 14px; width: 100%; }
+.sk-text2 { height: 14px; width: 80%; }
+
+/* ===== ARTICLE DETAIL ===== */
+#article-view { display: none; }
+.article-back { background: none; border: none; cursor: pointer; color: var(--blue); font-size: 14px; font-weight: 600; font-family: 'Sarabun', sans-serif; padding: 0; display: flex; align-items: center; gap: 6px; margin-bottom: 24px; }
+.article-back:hover { opacity: 0.8; }
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 52px 5%; }
+.article-tag-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.article-title { font-family: 'Prompt', sans-serif; font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 16px; }
+.article-meta { display: flex; gap: 16px; color: var(--text2); font-size: 13px; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 20px; flex-wrap: wrap; }
+.article-cover { width: 100%; border-radius: 14px; margin-bottom: 32px; max-height: 420px; object-fit: cover; }
+.article-cover-placeholder { width: 100%; border-radius: 14px; margin-bottom: 32px; height: 320px; background: linear-gradient(135deg, var(--navy), #1a3a6e); display: flex; align-items: center; justify-content: center; font-size: 72px; }
+.article-body { font-size: 16px; line-height: 1.9; color: var(--text); }
+.article-body h2 { font-family: 'Prompt', sans-serif; font-size: 22px; font-weight: 700; color: var(--navy); margin: 32px 0 14px; }
+.article-body h3 { font-family: 'Prompt', sans-serif; font-size: 18px; font-weight: 700; color: var(--navy); margin: 24px 0 10px; }
+.article-body p  { margin-bottom: 18px; }
+.article-body ul, .article-body ol { padding-left: 24px; margin-bottom: 18px; }
+.article-body li { margin-bottom: 6px; }
+.article-body strong { font-weight: 700; color: var(--navy); }
+.article-body a { color: var(--blue); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.article-body a:hover { border-bottom-color: var(--blue); }
+.article-body blockquote { border-left: 4px solid var(--blue); padding: 12px 20px; background: var(--blue-lt); border-radius: 0 8px 8px 0; margin: 20px 0; color: var(--text2); }
+.article-cta { background: linear-gradient(135deg, var(--navy), var(--navy2)); border-radius: 14px; padding: 32px; text-align: center; margin-top: 48px; }
+.article-cta h3 { font-family: 'Prompt', sans-serif; color: #fff; font-size: 20px; margin-bottom: 8px; }
+.article-cta p { color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 20px; }
+.article-cta a { display: inline-block; background: var(--blue); color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 700; font-size: 15px; transition: background 0.2s; }
+.article-cta a:hover { background: var(--blue2); }
+
+/* ===== NOTION SETUP BANNER ===== */
+.setup-banner {
+  background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+  padding: 16px 20px; margin-bottom: 32px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.setup-banner-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.setup-banner h4 { font-size: 14px; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+.setup-banner p  { font-size: 13px; color: #78350f; line-height: 1.6; }
+.setup-banner code { background: rgba(0,0,0,0.08); padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 40px 5% 24px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 8px; }
+.footer-bottom .blue { color: var(--blue); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) { .blog-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 640px) {
+  nav { padding: 0 4%; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .article-title { font-size: 24px; }
+  .page-hero h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">ISARA</div>
+    <div class="nav-brand">
+      <span>ISARA INTER BROKER</span>
+      <small>Insurance Broker</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">หน้าแรก</a></li>
+    <li><a href="index.html#services">ประกันของเรา</a></li>
+    <li><a href="index.html#why">ทำไมต้องเรา</a></li>
+    <li><a href="index.html#team">ทีมงาน</a></li>
+    <li><a href="blog.html" class="active">บทความ</a></li>
+    <li><a href="index.html#contact">ติดต่อเรา</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.location.href='index.html#contact'">รับคำปรึกษาฟรี</button>
+  <button class="hamburger" id="hamburger" aria-label="เมนู">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">หน้าแรก</a>
+  <a href="index.html#services">ประกันของเรา</a>
+  <a href="index.html#team">ทีมงาน</a>
+  <a href="blog.html">บทความ</a>
+  <a href="index.html#contact">ติดต่อเรา</a>
+  <a href="index.html#contact" class="mob-cta">รับคำปรึกษาฟรี</a>
+</div>
+
+<!-- ===== LIST VIEW ===== -->
+<div id="list-view">
+
+  <div class="page-hero">
+    <h1>📰 บทความและข่าวสาร</h1>
+    <p>ความรู้เรื่องประกัน ข่าวสารบริษัท และโปรโมชั่นดีๆ จาก ISARA INTER BROKER</p>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-wrap">
+    <button class="filter-btn active" onclick="filterPosts('all', this)">ทั้งหมด</button>
+    <button class="filter-btn" onclick="filterPosts('tip', this)">💡 ความรู้ประกัน</button>
+    <button class="filter-btn" onclick="filterPosts('news', this)">📢 ข่าวสารบริษัท</button>
+    <button class="filter-btn" onclick="filterPosts('promo', this)">🎁 โปรโมชั่น</button>
+  </div>
+
+  <div class="blog-section">
+
+    <!-- Notion setup banner (จะซ่อนหลัง config แล้ว) -->
+    <div class="setup-banner" id="setup-banner">
+      <div class="setup-banner-icon">⚠️</div>
+      <div>
+        <h4>ยังไม่ได้ตั้งค่า Notion API</h4>
+        <p>กรุณาเปิดไฟล์ <code>blog.html</code> แล้วแก้ค่า <code>NOTION_TOKEN</code> และ <code>DATABASE_ID</code> ในส่วน &lt;script&gt; ด้านล่าง — ดูคู่มือในไฟล์ <code>NOTION_SETUP.md</code></p>
+      </div>
+    </div>
+
+    <!-- Blog grid -->
+    <div class="blog-grid" id="blog-grid">
+      <!-- JS inject cards here -->
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== ARTICLE VIEW ===== -->
+<div id="article-view">
+  <div class="article-wrap">
+    <button class="article-back" onclick="backToList()">← กลับหน้าบทความ</button>
+    <div id="article-content"></div>
+    <div class="article-cta">
+      <h3>สนใจทำประกัน?</h3>
+      <p>ให้ผู้เชี่ยวชาญ ISARA ช่วยเปรียบเทียบและแนะนำประกันที่เหมาะกับคุณ</p>
+      <a href="index.html#contact">ปรึกษาฟรี ไม่มีค่าใช้จ่าย →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-bottom">
+    <span>© 2025 ISARA INTER BROKER. สงวนลิขสิทธิ์</span>
+    <span>ได้รับใบอนุญาตจาก <span class="blue">คปภ.</span></span>
+  </div>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+/* =======================================================
+   🔧 แก้ค่าตรงนี้แค่ 1 จุด
+   NOTION_TOKEN ย้ายไปเก็บใน Netlify Environment Variable แล้ว
+   (ปลอดภัยกว่า — ไม่โชว์ใน source code)
+   ======================================================= */
+var DATABASE_ID = '33b839b59788806ba5a9c98814678dd2'; // <-- Database ID ของคุณ
+/* ======================================================= */
+
+/* --- Tag config --- */
+var TAG_CONFIG = {
+  tip:   { label: 'ความรู้ประกัน', emoji: '💡', cls: 'tag-tip'  },
+  news:  { label: 'ข่าวสาร',       emoji: '📢', cls: 'tag-news' },
+  promo: { label: 'โปรโมชั่น',     emoji: '🎁', cls: 'tag-promo'},
+};
+
+var allPosts = [];
+var currentFilter = 'all';
+
+/* --- Check config --- */
+function isConfigured() {
+  return DATABASE_ID !== 'YOUR_NOTION_DATABASE_ID';
+}
+
+/* --- Init --- */
+document.addEventListener('DOMContentLoaded', function() {
+  if (isConfigured()) {
+    document.getElementById('setup-banner').style.display = 'none';
+    loadPosts();
+  } else {
+    showSamplePosts();
+  }
+});
+
+/* --- Fetch from Notion via Netlify proxy (แก้ CORS) --- */
+async function loadPosts() {
+  showSkeleton();
+  try {
+    var res = await fetch('/.netlify/functions/notion-proxy?action=query&id=' + DATABASE_ID);
+    if (!res.ok) throw new Error('API error ' + res.status);
+    var data = await res.json();
+    if (data.error) throw new Error(data.error);
+    allPosts = data.results.map(parseNotionPage);
+    renderGrid(allPosts);
+  } catch(e) {
+    showError(e.message);
+  }
+}
+
+/* --- Parse Notion page → post object --- */
+function parseNotionPage(page) {
+  var p = page.properties;
+  return {
+    id:      page.id,
+    title:   getTitle(p['หัวข้อ']),
+    summary: getText(p['สรุป']),
+    tag:     getSelect(p['หมวดหมู่']),
+    date:    getDate(p['วันที่']),
+    cover:   getCover(page),
+    emoji:   getEmoji(page),
+    content: null, /* load on demand */
+    pageId:  page.id,
+  };
+}
+
+/* --- Notion property helpers --- */
+function getTitle(prop)  { return prop && prop.title && prop.title[0] ? prop.title[0].plain_text : 'ไม่มีชื่อ'; }
+function getText(prop)   { return prop && prop.rich_text && prop.rich_text[0] ? prop.rich_text[0].plain_text : ''; }
+function getSelect(prop) { return prop && prop.select ? (prop.select.name || '').toLowerCase() : 'tip'; }
+function getDate(prop)   { return prop && prop.date && prop.date.start ? formatDate(prop.date.start) : ''; }
+function getCover(page)  { return page.cover ? (page.cover.external ? page.cover.external.url : page.cover.file ? page.cover.file.url : null) : null; }
+function getEmoji(page)  { return page.icon && page.icon.emoji ? page.icon.emoji : '📄'; }
+
+function formatDate(str) {
+  var d = new Date(str);
+  return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+/* --- Render grid --- */
+function renderGrid(posts) {
+  var grid = document.getElementById('blog-grid');
+  if (!posts.length) {
+    grid.innerHTML = '<div class="state-box" style="grid-column:1/-1"><div class="state-icon">📭</div><h3>ยังไม่มีบทความ</h3><p>เพิ่มบทความใน Notion แล้วกด Publish เพื่อให้แสดงบนเว็บ</p></div>';
+    return;
+  }
+  grid.innerHTML = posts.map(function(post, i) { return buildCard(post, i); }).join('');
+}
+
+function buildCard(post, idx) {
+  var tag = TAG_CONFIG[post.tag] || TAG_CONFIG['tip'];
+  var imgHtml = post.cover
+    ? '<img class="card-img" src="' + post.cover + '" alt="' + post.title + '" loading="lazy">'
+    : '<div class="card-img-placeholder">' + post.emoji + '</div>';
+  return [
+    '<div class="blog-card" data-tag="' + post.tag + '" onclick="openArticle(' + idx + ')">',
+      imgHtml,
+      '<div class="card-body">',
+        '<div class="card-meta">',
+          '<span class="card-tag ' + tag.cls + '">' + tag.emoji + ' ' + tag.label + '</span>',
+          '<span class="card-date">' + (post.date || '') + '</span>',
+        '</div>',
+        '<div class="card-title">' + escHtml(post.title) + '</div>',
+        '<div class="card-summary">' + escHtml(post.summary) + '</div>',
+        '<div class="card-read-more">อ่านต่อ →</div>',
+      '</div>',
+    '</div>'
+  ].join('');
+}
+
+/* --- Skeleton loading --- */
+function showSkeleton() {
+  var grid = document.getElementById('blog-grid');
+  var sk = '';
+  for (var i = 0; i < 6; i++) {
+    sk += '<div class="skeleton-card">' +
+            '<div class="skeleton sk-img"></div>' +
+            '<div class="sk-body">' +
+              '<div class="skeleton sk-tag"></div>' +
+              '<div class="skeleton sk-title"></div>' +
+              '<div class="skeleton sk-title2"></div>' +
+              '<div class="skeleton sk-text"></div>' +
+              '<div class="skeleton sk-text2"></div>' +
+            '</div>' +
+          '</div>';
+  }
+  grid.innerHTML = sk;
+}
+
+/* --- Filter --- */
+function filterPosts(tag, btn) {
+  currentFilter = tag;
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var filtered = tag === 'all' ? allPosts : allPosts.filter(function(p) { return p.tag === tag; });
+  renderGrid(filtered);
+}
+
+/* --- Open article --- */
+async function openArticle(idx) {
+  var post = allPosts[idx];
+  document.getElementById('list-view').style.display = 'none';
+  document.getElementById('article-view').style.display = 'block';
+  window.scrollTo(0, 0);
+
+  var tag = TAG_CONFIG[post.tag] || TAG_CONFIG['tip'];
+  var coverHtml = post.cover
+    ? '<img class="article-cover" src="' + post.cover + '" alt="' + post.title + '">'
+    : '<div class="article-cover-placeholder">' + post.emoji + '</div>';
+
+  /* Load blocks from Notion if not cached */
+  var bodyHtml = '<p style="color:var(--text2)">กำลังโหลดเนื้อหา...</p>';
+  document.getElementById('article-content').innerHTML = buildArticleShell(post, tag, coverHtml, bodyHtml);
+
+  if (!post.content && isConfigured()) {
+    post.content = await fetchBlocks(post.pageId);
+  }
+  var finalBody = post.content || '<p style="color:var(--text2)">ไม่พบเนื้อหา</p>';
+  document.getElementById('article-content').innerHTML = buildArticleShell(post, tag, coverHtml, finalBody);
+}
+
+function buildArticleShell(post, tag, coverHtml, bodyHtml) {
+  return [
+    '<div class="article-tag-bar">',
+      '<span class="card-tag ' + tag.cls + '">' + tag.emoji + ' ' + tag.label + '</span>',
+      '<span style="font-size:13px;color:var(--text2)">' + (post.date || '') + '</span>',
+    '</div>',
+    '<h1 class="article-title">' + escHtml(post.title) + '</h1>',
+    '<div class="article-meta">',
+      '<span>✍️ ISARA INTER BROKER</span>',
+      '<span>📅 ' + (post.date || '') + '</span>',
+    '</div>',
+    coverHtml,
+    '<div class="article-body">' + bodyHtml + '</div>'
+  ].join('');
+}
+
+/* --- Fetch Notion blocks via proxy → HTML --- */
+async function fetchBlocks(pageId) {
+  try {
+    var res = await fetch('/.netlify/functions/notion-proxy?action=blocks&id=' + pageId);
+    var data = await res.json();
+    return data.results.map(blockToHtml).join('');
+  } catch(e) {
+    return '<p>ไม่สามารถโหลดเนื้อหาได้: ' + e.message + '</p>';
+  }
+}
+
+function blockToHtml(block) {
+  var t = block.type;
+  var rt = block[t] && block[t].rich_text ? renderRichText(block[t].rich_text) : '';
+  switch(t) {
+    case 'heading_1':    return '<h2>' + rt + '</h2>';
+    case 'heading_2':    return '<h2>' + rt + '</h2>';
+    case 'heading_3':    return '<h3>' + rt + '</h3>';
+    case 'paragraph':    return rt ? '<p>' + rt + '</p>' : '<br>';
+    case 'bulleted_list_item': return '<ul><li>' + rt + '</li></ul>';
+    case 'numbered_list_item': return '<ol><li>' + rt + '</li></ol>';
+    case 'quote':        return '<blockquote>' + rt + '</blockquote>';
+    case 'image':
+      var url = block.image ? (block.image.external ? block.image.external.url : block.image.file ? block.image.file.url : '') : '';
+      return url ? '<img src="' + url + '" style="width:100%;border-radius:10px;margin:16px 0">' : '';
+    case 'divider':      return '<hr style="border:none;border-top:1px solid var(--border);margin:24px 0">';
+    default: return '';
+  }
+}
+
+function renderRichText(arr) {
+  return arr.map(function(r) {
+    var t = escHtml(r.plain_text);
+    if (r.annotations.bold)          t = '<strong>' + t + '</strong>';
+    if (r.annotations.italic)        t = '<em>' + t + '</em>';
+    if (r.annotations.code)          t = '<code style="background:var(--gray-bg);padding:2px 6px;border-radius:4px;font-family:monospace;font-size:14px">' + t + '</code>';
+    if (r.href)                       t = '<a href="' + r.href + '" target="_blank">' + t + '</a>';
+    return t;
+  }).join('');
+}
+
+/* --- Back to list --- */
+function backToList() {
+  document.getElementById('article-view').style.display = 'none';
+  document.getElementById('list-view').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+/* --- Error state --- */
+function showError(msg) {
+  var grid = document.getElementById('blog-grid');
+  grid.innerHTML = '<div class="state-box" style="grid-column:1/-1">' +
+    '<div class="state-icon">⚠️</div>' +
+    '<h3>เชื่อมต่อ Notion ไม่ได้</h3>' +
+    '<p>' + escHtml(msg) + '<br><br>ตรวจสอบ NOTION_TOKEN และ DATABASE_ID อีกครั้ง</p>' +
+  '</div>';
+}
+
+/* --- Sample posts (demo mode ก่อน config) --- */
+function showSamplePosts() {
+  allPosts = [
+    { id:1, title:'ประกันรถยนต์ชั้น 1 vs 2+ ต่างกันอย่างไร?', summary:'หลายคนสงสัยว่าควรเลือกชั้น 1 หรือ 2+ ดี บทความนี้จะอธิบายความแตกต่างและช่วยให้คุณตัดสินใจได้ง่ายขึ้น', tag:'tip',   date:'1 เมษายน 2568', cover:null, emoji:'🚗', content:null, pageId:null },
+    { id:2, title:'ISARA เปิดตัวบริการใหม่ ประกันสุขภาพกลุ่ม',  summary:'ขยายบริการสู่ประกันสุขภาพกลุ่มสำหรับองค์กร รองรับได้ตั้งแต่ 5 คนขึ้นไป ราคาพิเศษ เริ่มต้นไม่ถึง 500 บาท/เดือน', tag:'news',  date:'25 มีนาคม 2568', cover:null, emoji:'📢', content:null, pageId:null },
+    { id:3, title:'โปรพิเศษเดือนเมษา ต่อประกันรับส่วนลด 10%',    summary:'ต่อประกันรถยนต์ในเดือนเมษายนนี้ รับส่วนลดพิเศษ 10% ทุกชั้น พร้อมของสมนาคุณสำหรับลูกค้าเก่า', tag:'promo',  date:'1 เมษายน 2568', cover:null, emoji:'🎁', content:null, pageId:null },
+    { id:4, title:'5 สิ่งที่ควรตรวจสอบก่อนซื้อประกันรถ',         summary:'ก่อนจ่ายเบี้ยประกัน ควรเช็กอะไรบ้าง? ผู้เชี่ยวชาญ ISARA รวม 5 ข้อสำคัญที่คนส่วนใหญ่มักมองข้าม', tag:'tip',   date:'18 มีนาคม 2568', cover:null, emoji:'✅', content:null, pageId:null },
+    { id:5, title:'เคลมประกันรถยนต์ต้องทำอย่างไร ฉบับสมบูรณ์',   summary:'อุบัติเหตุเกิดขึ้นแล้ว ขั้นตอนต่อไปคืออะไร? คู่มือเคลมประกันแบบ step-by-step ฉบับเข้าใจง่าย', tag:'tip',   date:'10 มีนาคม 2568', cover:null, emoji:'📋', content:null, pageId:null },
+    { id:6, title:'ทำไมต้องใช้โบรคเกอร์? ซื้อตรงกับบริษัทไม่ได้เหรอ', summary:'คำถามยอดฮิต ซื้อตรงกับบริษัทประกันหรือผ่านโบรคเกอร์ดีกว่ากัน? มาดูความต่างที่คุณอาจไม่รู้', tag:'tip',   date:'5 มีนาคม 2568', cover:null, emoji:'🤔', content:null, pageId:null },
+  ];
+  renderGrid(allPosts);
+}
+
+/* --- Open sample article --- */
+var _origOpenArticle = openArticle;
+openArticle = async function(idx) {
+  if (!isConfigured()) {
+    var post = allPosts[idx];
+    document.getElementById('list-view').style.display = 'none';
+    document.getElementById('article-view').style.display = 'block';
+    window.scrollTo(0, 0);
+    var tag = TAG_CONFIG[post.tag] || TAG_CONFIG['tip'];
+    var coverHtml = '<div class="article-cover-placeholder">' + post.emoji + '</div>';
+    var bodyHtml = '<p>นี่คือตัวอย่างหน้าบทความ เมื่อตั้งค่า Notion API แล้ว เนื้อหาจากบทความ Notion จะแสดงตรงนี้โดยอัตโนมัติ</p>' +
+      '<h2>วิธีเพิ่มเนื้อหาบทความ</h2>' +
+      '<p>เพียงพิมพ์เนื้อหาใน Notion Page ที่สร้างไว้ใน Database แล้วตั้งสถานะเป็น <strong>เผยแพร่</strong> เนื้อหาจะขึ้นบนเว็บทันที</p>' +
+      '<blockquote>ดูคู่มือการตั้งค่าใน NOTION_SETUP.md</blockquote>';
+    document.getElementById('article-content').innerHTML = buildArticleShell(post, tag, coverHtml, bodyHtml);
+    return;
+  }
+  return _origOpenArticle(idx);
+};
+
+/* --- Mobile menu --- */
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+/* --- Util --- */
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+
+</body>
+</html>
